@@ -1,0 +1,49 @@
+.brand { padding-bottom: 1.25rem; border-bottom: 1px solid #1e2535; margin-bottom: 1rem; }
+.brand h1 { font-size: 1.75rem; font-weight: 700; color: #f8fafc; letter-spacing: -0.02em; padding: 0; }
+.brand h1 b { color: #818cf8; font-weight: 700; }
+h2 { font-size: 1.35rem !important; font-weight: 600 !important; }
+.brand p { color: #94a3b8; margin: 0.35rem 0 0; }
+
+input[type="text"], textarea { font-family: 'Source Code Pro', monospace !important; font-size: 0.9rem !important; }
+
+[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: #4f46e5; border-color: #4f46e5; font-weight: 600;
+    transition: background 0.15s, transform 0.12s cubic-bezier(.22, 1, .36, 1);
+}
+[data-testid="stBaseButton-primaryFormSubmit"]:hover { background: #4338ca; border-color: #4338ca; }
+[data-testid="stBaseButton-primaryFormSubmit"]:active { transform: scale(0.98); }
+
+.source { color: #94a3b8; border-top: 1px solid #1e2535; padding-top: 1.25rem; margin: 0; }
+.meta { border-top: 1px solid #1e2535; padding-top: 1.25rem; }
+[data-testid="stBaseButton-tertiary"], [data-testid="stBaseButton-tertiary"] p { color: #a5b4fc !important; }
+
+.meta h2 { padding: 0; overflow-wrap: anywhere; }
+.meta p { color: #94a3b8; margin: 0.25rem 0 0; }
+.meta dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 1rem 0 0.5rem; }
+.meta dt { color: #94a3b8; font-size: 0.875rem; font-weight: 400; }
+.meta dd { margin: 0; font-size: 1.125rem; font-weight: 600; color: #f1f5f9; }
+
+.lead { color: #94a3b8; line-height: 1.5; margin: 0 0 0.75rem; }
+.lead b { color: #f8fafc; font-size: 1.25rem; font-weight: 600; }
+
+.checks { list-style: none; margin: 0 0 1.5rem !important; padding: 0 !important; }
+@media (min-width: 900px) {
+    .checks.wide { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+}
+.checks li {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem;
+    margin: 0 !important; padding: 0.7rem 0 !important; border-top: 1px solid #1e2535;
+    animation: appear 0.22s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i) * 25ms);
+}
+.checks b { display: block; font-weight: 600; color: #f1f5f9; }
+.checks div span { color: #94a3b8; font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.checks .state { font-size: 0.875rem; font-weight: 600; line-height: 1.6rem; }
+.checks .found .state { color: #34d399; }
+.checks .missing .state { color: #fbbf24; }
+
+@keyframes appear { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+    .checks li { animation: none; }
+    [data-testid="stBaseButton-primaryFormSubmit"] { transition: none; }
+    [data-testid="stBaseButton-primaryFormSubmit"]:active { transform: none; }
+}
