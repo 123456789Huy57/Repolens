@@ -6,7 +6,7 @@ Dự án cá nhân của Nguyễn Quang Huy, 06/2026.
 
 Bản chạy thử: https://repolens-mrnjjv4uzmcvaltef6vtmn.streamlit.app/
 
-![Kiểm tra README của repo BI10: thấy 6 trên 10 mục](docs/kiem-tra-readme.jpg)
+![Kiểm tra README của repo BI10: thấy 6 trên 10 mục, chụp ngày 25/12/2026](docs/kiem-tra-readme.jpg)
 
 ## Hai cách xem một README
 

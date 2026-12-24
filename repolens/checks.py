@@ -11,13 +11,13 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 FENCE = re.compile(r"^(?P<mark>`{3,}|~{3,})[^\n]*\n.*?(?:^(?P=mark)[`~]*[ \t]*$|\Z)", re.M | re.S)
-HEADING = re.compile(r"^#{1,6}[ \t]+(?P<md>[^\n]+)|<h[1-6][^>]{0,1000}>(?P<html>.{0,500}?)</h[1-6]>|^(?P<setext>[^\n#<>|-][^\n]*)\n(?:=+|-{3,})[ \t]*$",
+HEADING = re.compile(r"^#{1,6}[ \t]+(?P<md>[^\n]+)|<h[1-6][^<>]{0,1000}>(?P<html>.{0,500}?)</h[1-6]>|^(?P<setext>[^\n#<>|-][^\n]*)\n(?:=+|-{3,})[ \t]*$",
                      re.M | re.S | re.I)
-IMAGE = re.compile(r"!\[[^\]]{0,300}\]\(\s*<?(?P<md>[^)\s>]+)|<img\b[^>]{0,1000}?\bsrc\s*=\s*[\"']?(?P<html>[^\"'\s>]+)", re.I)
-IMAGE_TAG = re.compile(r"!\[[^\]]{0,300}\](?:\([^)]{0,1000}\)|\[[^\]]{0,300}\])|<img\b[^>]{0,1000}>", re.I)
+IMAGE = re.compile(r"!\[[^\]]{0,300}\]\(\s*<?(?P<md>[^)\s>]+)|<img\b[^<>]{0,1000}?\bsrc\s*=\s*[\"']?(?P<html>[^\"'\s>]+)", re.I)
+IMAGE_TAG = re.compile(r"!\[[^\]]{0,300}\](?:\([^)]{0,1000}\)|\[[^\]]{0,300}\])|<img\b[^<>]{0,1000}>", re.I)
 IMAGE_REFERENCE = re.compile(r"!\[[^\]]{0,300}\]\[[^\]]{0,300}\]")
 BADGE = re.compile(r"shields\.io|badge|badgen\.net|codecov\.io|travis-ci|star-history|contrib\.rocks|visitor", re.I)
-TAG = re.compile(r"</?[a-zA-Z][^>]{0,1000}>")
+TAG = re.compile(r"</?[a-zA-Z][^<>]{0,1000}>")
 LINK = re.compile(r"https?://[^\s)>\"'\]]+", re.I)
 DEMO_HOST = re.compile(r"\.(?:vercel\.app|netlify\.app|streamlit\.app|github\.io|onrender\.com|herokuapp\.com|pages\.dev|web\.app|hf\.space)\b"
                        r"|huggingface\.co/spaces", re.I)
@@ -83,7 +83,7 @@ def _title(match: re.Match) -> str:
 def _plain(text: str) -> str:
     """Drop tags, link targets and Markdown marks. Keep the words, and the alt text of images."""
     text = re.sub(r"!\[([^\]]{0,300})\](?:\([^)]{0,1000}\)|\[[^\]]{0,300}\])", r"\1 ", text)
-    text = re.sub(r"<img\b[^>]{0,1000}?\balt\s*=\s*[\"']([^\"'>]*)[^>]{0,1000}>", r"\1 ", text, flags=re.I)
+    text = re.sub(r"<img\b[^<>]{0,1000}?\balt\s*=\s*[\"']([^\"'>]*)[^<>]{0,1000}>", r"\1 ", text, flags=re.I)
     text = re.sub(r"\[([^\]]{0,300})\](?:\([^)]{0,1000}\)|\[[^\]]{0,300}\])", r"\1", text)
     text = TAG.sub("", text)
     return re.sub(r"\s+", " ", re.sub(r"[*`]|(?<!\w)_+|_+(?!\w)", "", html.unescape(text))).strip(" |")
