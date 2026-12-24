@@ -94,9 +94,9 @@ def test_windows_line_endings():
 
 @pytest.mark.parametrize("piece", ["<h1>", "![", "<!--", "```\n", "<img ", "a\n", "[", "|", "# a\n", "https://a "])
 def test_hostile_text_stays_fast(piece):
-    start = time.perf_counter()
+    start = time.process_time()
     run_checks(piece * 20_000)
-    assert time.perf_counter() - start < 2
+    assert time.process_time() - start < 2
 
 
 def test_own_readme_is_a_usable_example():

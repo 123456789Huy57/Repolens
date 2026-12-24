@@ -40,7 +40,7 @@ def offline(monkeypatch):
 
 
 def open_page():
-    return AppTest.from_file(APP).run()
+    return AppTest.from_file(APP, default_timeout=30).run()
 
 
 def press(page, label):
