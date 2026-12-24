@@ -1,128 +1,65 @@
-# RepoLens — AI GitHub Repository Analyzer
+# RepoLens
 
-> Paste a GitHub URL. Get a senior engineer's code review in seconds.
+Dán link một repo GitHub công khai, AI đọc phần README và trả về nhận xét: dự án làm gì, dùng công nghệ gì, điểm mạnh, điểm yếu, ấn tượng với nhà tuyển dụng, ba việc nên sửa và điểm trên 10.
 
-RepoLens is an AI-powered web app that analyzes any public GitHub repository and generates a structured engineering report including tech stack, strengths, weaknesses, and recruiter-style feedback using LLMs via OpenRouter.
+Dự án cá nhân của Nguyễn Quang Huy, 06/2026.
 
-# Live Demo: https://repolens-mrnjjv4uzmcvaltef6vtmn.streamlit.app/
+Bản chạy thử: https://repolens-mrnjjv4uzmcvaltef6vtmn.streamlit.app/
 
-## Features
+## Cách hoạt động
 
-- Instant GitHub repository analysis (URL → full report in seconds)
-- AI-generated structured insights (overview, stack, strengths, weaknesses)
-- Recruiter-style evaluation with scoring system
-- Clean SaaS-style dashboard UI (Streamlit)
-- Secure API key handling via environment variables / Streamlit Secrets
+1. Kiểm tra link và lấy tên chủ repo, tên repo.
+2. Gọi GitHub API để lấy thông tin chung: sao, fork, ngôn ngữ, giấy phép.
+3. Lấy README, giữ 2.500 ký tự đầu.
+4. Gửi prompt yêu cầu đủ 7 phần tới DeepSeek qua OpenRouter.
+5. Đọc điểm trong câu trả lời và hiển thị cùng bản nhận xét.
 
-## Tech Stack
+## Giới hạn
 
-- Streamlit (Frontend + Backend UI)
-- OpenRouter API (DeepSeek Chat v3)
-- GitHub REST API
-- Python (requests, openai SDK)
-- dotenv (local environment config)
+- AI chỉ đọc README, không đọc mã nguồn. Điểm số phản ánh cách trình bày dự án, không phải chất lượng code.
+- README dài hơn 2.500 ký tự bị cắt phần sau.
+- GitHub API không đăng nhập có giới hạn số lượt gọi mỗi giờ.
 
-# Example Output
-Project Overview
-Tech Stack Detection
-Strengths & Weaknesses
-Recruiter Impression
-Improvement Suggestions
-Final Score (0–10)
+## Chạy thử
 
-# HOW IT WORKS
-GitHub URL → GitHub API → README Parser → OpenRouter LLM → Structured Report → Streamlit UI
-
-
-## Local Setup
-
-### Prerequisites
-
-- Python 3.11+
-- An [OpenRouter](https://openrouter.ai) account and API key
-
-### 1. Clone the repository
+Cần Python 3.11 trở lên và một key [OpenRouter](https://openrouter.ai).
 
 ```bash
 git clone https://github.com/123456789Huy57/Repolens.git
 cd Repolens
-```
-
-### 2. Install dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 3. Set environment variables
-
-Create a `.env` file in the project root:
+Tạo file `.env` (đã có trong `.gitignore`):
 
 ```env
-OPENROUTER_API_KEY=sk-or-xxxxxxxxxxxxxxxxxxxx
+OPENROUTER_API_KEY=key-của-bạn
 ```
-
-> **Never commit `.env` to Git.** It is listed in `.gitignore`.
-
-### 4. Run the app
 
 ```bash
 streamlit run app.py
 ```
-Open [http://localhost:8501](http://localhost:8501) in your browser.
 
+Khi đưa lên Streamlit Community Cloud, đặt `OPENROUTER_API_KEY` trong Settings, mục Secrets.
 
-## Deploying to Streamlit Community Cloud
+## Kiểm tra
 
-# Step 1 — Push to GitHub
-# Step 2 — Connect to Streamlit Cloud
-1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub
-2. Click **New app**
-3. Select your repository, branch (`main`), and main file (`app.py`)
-4. Click **Deploy**
-
-### Step 3 — Add your API key as a Secret
-
-In Streamlit Cloud, go to your app → **Settings → Secrets** and add:
-
-```toml
-OPENROUTER_API_KEY = "sk-or-xxxxxxxxxxxxxxxxxxxx"
-```
-Streamlit injects this as an environment variable at runtime. Your key is never exposed in the repository.
-
-### Step 4 — Get your public URL
-
-After deployment (usually 1–2 minutes), Streamlit Cloud provides a public URL in the format:
-
-```
-https://YOUR_USERNAME-repolens-app-XXXX.streamlit.app
+```bash
+pip install pytest
+python -m pytest -q
 ```
 
-Share this link — no server management required.
+Test dùng dữ liệu giả, không cần mạng và không cần key.
 
-## Project Structure
+## Cấu trúc
 
 ```
-repolens/
-├── app.py              # Single-file Streamlit application
-├── requirements.txt    # Python dependencies
-├── .env                # Local secrets (not committed)
-├── .gitignore
-└── README.md
+app.py              Toàn bộ ứng dụng Streamlit
+tests/test_app.py   Test đọc link, đọc điểm, prompt và luồng chính
+.streamlit/         Màu giao diện
+requirements.txt
 ```
 
-## Why This Project Demonstrates Matters
+## Giấy phép
 
-RepoLens demonstrates real-world AI engineering skills:
-
-- Prompt engineering for structured outputs
-- API integration (GitHub + LLMs)
-- Production-ready error handling
-- Clean UI/UX design using Streamlit
-- Deployment experience on cloud platforms
-
-It shows ability to build practical AI applications, not just prototypes.
-
-## License
-
-MIT — use freely, attribution appreciated.
+MIT.
