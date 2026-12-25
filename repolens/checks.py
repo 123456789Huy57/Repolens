@@ -7,6 +7,7 @@ Keywords cover English and Vietnamese READMEs.
 import html
 import re
 import textwrap
+from bisect import bisect_right
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -15,14 +16,26 @@ HEADING = re.compile(r"^#{1,6}[ \t]+(?P<md>[^\n]+)|<h[1-6][^<>]{0,1000}>(?P<html
                      re.M | re.S | re.I)
 IMAGE = re.compile(r"!\[[^\]]{0,300}\]\(\s*<?(?P<md>[^)\s>]+)|<img\b[^<>]{0,1000}?\bsrc\s*=\s*[\"']?(?P<html>[^\"'\s>]+)", re.I)
 IMAGE_TAG = re.compile(r"!\[[^\]]{0,300}\](?:\([^)]{0,1000}\)|\[[^\]]{0,300}\])|<img\b[^<>]{0,1000}>", re.I)
-IMAGE_REFERENCE = re.compile(r"!\[[^\]]{0,300}\]\[[^\]]{0,300}\]")
-BADGE = re.compile(r"shields\.io|badge|badgen\.net|codecov\.io|travis-ci|star-history|contrib\.rocks|visitor", re.I)
+IMAGE_REFERENCE = re.compile(r"!\[(?P<alt>[^\]]{0,300})\]\[(?P<ref>[^\]]{0,300})\]")
+REFERENCE = re.compile(r"^[ \t]{0,3}\[(?P<ref>[^\]\n]{1,300})\]:[ \t]*<?(?P<url>\S+)", re.M)
+# Status pictures: badges, build services, download counters.
+BADGE = re.compile(r"shields\.io|badge|badgen\.net|codecov\.io|travis-ci|circleci\.com|appveyor\.com|fossa\.|coveralls|david-dm|nodei\.co|saucelabs"
+                   r"|star-history|contrib\.rocks|visitor|/workflows/|npm-compare\.com|opencollective", re.I)
+# Pictures that do not show the product: logos, sponsors, people.
+NOT_PRODUCT = re.compile(r"logo|banner|mascot|icons?\b|sponsor|backer|avatar|githubusercontent\.com/u/|stand ?with|browserstack"
+                         r"|\b(?:build|status|version|coverage|downloads|license)\b", re.I)
+THANKS_TITLE = re.compile(r"\b(?:sponsors?|backers?|supporters?|contributors?|thanks|credits|authors?|browsers?|nhà tài trợ|cảm ơn|đóng góp)\b", re.I)
 TAG = re.compile(r"</?[a-zA-Z][^<>]{0,1000}>")
 LINK = re.compile(r"https?://[^\s)>\"'\]]+", re.I)
-DEMO_HOST = re.compile(r"\.(?:vercel\.app|netlify\.app|streamlit\.app|github\.io|onrender\.com|herokuapp\.com|pages\.dev|web\.app|hf\.space)\b"
-                       r"|huggingface\.co/spaces", re.I)
+APP_HOST = re.compile(r"\.(?:vercel\.app|netlify\.app|streamlit\.app|onrender\.com|herokuapp\.com|pages\.dev|web\.app|hf\.space)\b"
+                      r"|huggingface\.co/spaces|\b(?:mybinder\.org|codepen\.io|jsfiddle\.net|codesandbox\.io|stackblitz\.com)/", re.I)
+PAGES_HOST = re.compile(r"\.github\.io\b", re.I)
+CODE_HOST = re.compile(r"^https?://(?:www\.|gist\.|raw\.)?(?:github\.com|githubusercontent\.com|npmjs\.com|pypi\.org)/", re.I)
+NOT_DEMO = re.compile(r"\.(?:png|jpe?g|gif|svg|webp|js|css|zip)\b(?:[?#]|$)|slack|discord|gitter|/(?:docs?|spec|specs|classes|api|wiki)\b|proposal-", re.I)
+DEMO_PATH = re.compile(r"(?<=[^/:])/(?:demos?|playground|examples?|gallery)(?:[/.?#]|$)|//(?:demo|playground)\.|\.gallery(?:/|$)", re.I)
 DOCS = re.compile(r"\b(?:docs?|documentation|tài liệu)\b", re.I)
-DEMO_WORD = re.compile(r"\b(?:live|demo|playground|try it|bản chạy thử|dùng thử|xem thử)\b", re.I)
+DEMO_WORD = re.compile(r"\b(?:demos?|playground|live (?:demos?|examples?|preview|site|version)|try it|bản chạy thử|dùng thử|xem thử)\b", re.I)
+HOME_WORD = re.compile(r"\b(?:home ?page|website|web ?site|trang web|trang chủ)\b", re.I)
 SETUP_TITLE = re.compile(r"\b(?:install(?:ation|ing)?|get(?:ting)? started|quick ?start|setup|set up|usage|how to (?:run|use)|running|run locally|"
                          r"cài đặt|cách chạy|chạy thử|chạy lại|chạy dự án|chạy trên máy|chạy local|khởi động|hướng dẫn|sử dụng)\b", re.I)
 COMMAND = re.compile(r"^[ \t]*(?:[$>][ \t]*)?(?:sudo |uv |uvx |pip3? |pipx |python3? |conda |npm |npx |pnpm |yarn |bun |docker |docker-compose |git clone|"
@@ -61,9 +74,15 @@ class Readme:
         self.code = list(FENCE.finditer(no_comments))
         self.prose = FENCE.sub(_blank, no_comments)
         self.headings = list(HEADING.finditer(self.prose))
+        self._heading_starts = [m.start() for m in self.headings]
 
     def heading(self, pattern: re.Pattern) -> int | None:
         return next((m.start() for m in self.headings if pattern.search(_title(m))), None)
+
+    def section(self, offset: int) -> str:
+        """The title of the heading above an offset."""
+        index = bisect_right(self._heading_starts, offset) - 1
+        return _title(self.headings[index]) if index >= 0 else ""
 
     def line_at(self, offset: int) -> str:
         """The whole line around an offset."""
@@ -117,20 +136,35 @@ def find_description(readme: Readme) -> int | None:
     return None
 
 
+def _is_product_image(readme: Readme, alt: str, url: str, offset: int) -> bool:
+    if BADGE.search(url) or BADGE.search(alt) or NOT_PRODUCT.search(alt) or NOT_PRODUCT.search(url):
+        return False
+    return not THANKS_TITLE.search(readme.section(offset))
+
+
 def find_image(readme: Readme) -> int | None:
-    for match in IMAGE.finditer(readme.prose):
-        if not BADGE.search(match.group("md") or match.group("html")):
-            return match.start()
-    reference = IMAGE_REFERENCE.search(readme.prose)
-    return reference.start() if reference and not BADGE.search(reference.group()) else None
+    """An image that can show the product. Badges, logos, sponsors and portraits are skipped by name and by section."""
+    links = {m.group("ref").lower(): m.group("url") for m in REFERENCE.finditer(readme.prose)}
+    found = [(m.start(), m.group(), m.group("md") or m.group("html")) for m in IMAGE.finditer(readme.prose)]
+    found += [(m.start(), m.group("alt"), links.get((m.group("ref") or m.group("alt")).lower(), ""))
+              for m in IMAGE_REFERENCE.finditer(readme.prose)]
+    return next((start for start, alt, url in sorted(found) if _is_product_image(readme, alt, url, start)), None)
 
 
 def find_demo(readme: Readme) -> int | None:
+    """A link a visitor can open and use. A page on github.io is often only documentation, so it needs a hint in the text."""
     for match in LINK.finditer(readme.prose):
-        if BADGE.search(match.group()):
+        url = match.group()
+        if BADGE.search(url) or NOT_DEMO.search(url) or CODE_HOST.search(url):
             continue
         before = readme.prose[max(0, match.start() - 200):match.start()].rpartition("\n")[2]
-        if DEMO_WORD.search(before) or (DEMO_HOST.search(match.group()) and not DOCS.search(before)):
+        after = readme.prose[match.end():match.end() + 200].partition("\n")[0]
+        if DEMO_WORD.search(before) or DEMO_WORD.search(after) or DEMO_PATH.search(url) or DEMO_WORD.search(readme.section(match.start())):
+            return match.start()
+        if DOCS.search(before):
+            continue
+        alone = not (before + after).strip(" \t*_<>()|-")
+        if APP_HOST.search(url) or (PAGES_HOST.search(url) and (alone or HOME_WORD.search(before))):
             return match.start()
     return None
 

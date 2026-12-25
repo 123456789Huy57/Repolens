@@ -1,0 +1,589 @@
+{
+ "labelled_by": "AI (Claude), 25/12/2026. Not reviewed by a person yet.",
+ "demo": "The README points to something a visitor can open and use or watch: a running version, a playground, live examples or a demo video. null means the README does not say clearly.",
+ "image": "The README shows the product or its output. Logos, badges, sponsors and portraits do not count. null means unclear.",
+ "split": "Fixed by a hash of the package name before any rule was changed. Rules were changed by looking at \"tune\" only.",
+ "readmes": [
+  {
+   "package": "npm:@glidejs/glide",
+   "version": "3.7.1",
+   "demo": null,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:animejs",
+   "version": "5.1.0",
+   "demo": false,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:axios",
+   "version": "1.23.0",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:bcrypt",
+   "version": "6.0.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:chalk",
+   "version": "6.0.1",
+   "demo": false,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:chart.js",
+   "version": "4.6.4",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:choices.js",
+   "version": "11.2.4",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:clipboard",
+   "version": "2.0.11",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:cors",
+   "version": "2.8.6",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:cropperjs",
+   "version": "2.3.1",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:dotenv",
+   "version": "18.0.10",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:driver.js",
+   "version": "1.14.0",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:dropzone",
+   "version": "6.3.5",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:element-plus",
+   "version": "2.14.10",
+   "demo": true,
+   "image": null,
+   "split": "score"
+  },
+  {
+   "package": "npm:express",
+   "version": "5.3.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:flatpickr",
+   "version": "4.6.13",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:flickity",
+   "version": "3.0.0",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:fullcalendar",
+   "version": "7.2.0",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:glob",
+   "version": "15.0.12",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:gridstack",
+   "version": "14.1.1",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:helmet",
+   "version": "9.0.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:highlight.js",
+   "version": "11.13.0",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:howler",
+   "version": "2.2.4",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:intro.js",
+   "version": "8.8.0",
+   "demo": false,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "npm:jsoneditor",
+   "version": "10.4.3",
+   "demo": null,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:jsonwebtoken",
+   "version": "9.0.3",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:knex",
+   "version": "3.3.0",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:lightgallery",
+   "version": "3.0.0",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:lodash",
+   "version": "4.18.1",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:marked",
+   "version": "18.4.4",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:mermaid",
+   "version": "13.0.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:moment",
+   "version": "2.31.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:mongoose",
+   "version": "9.13.6",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:multer",
+   "version": "2.5.0",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:nodemailer",
+   "version": "11.1.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:nodemon",
+   "version": "3.1.14",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:notyf",
+   "version": "3.10.0",
+   "demo": true,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "npm:nouislider",
+   "version": "15.8.1",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:passport",
+   "version": "0.7.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:photoswipe",
+   "version": "5.4.4",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:pikaday",
+   "version": "1.8.2",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:plyr",
+   "version": "3.8.5",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:pm2",
+   "version": "7.1.4",
+   "demo": false,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:quill",
+   "version": "2.0.3",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:react-datepicker",
+   "version": "9.1.0",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:react-dropzone",
+   "version": "20.2.3",
+   "demo": null,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:react-grid-layout",
+   "version": "3.1.0",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "npm:react-player",
+   "version": "3.4.0",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:react-select",
+   "version": "5.10.2",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:react-virtualized",
+   "version": "10.0.2",
+   "demo": true,
+   "image": null,
+   "split": "score"
+  },
+  {
+   "package": "npm:sequelize",
+   "version": "6.37.8",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:shepherd.js",
+   "version": "16.0.0",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:slick-carousel",
+   "version": "2.0.0",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:socket.io",
+   "version": "4.8.4",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:sortablejs",
+   "version": "1.15.7",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:sweetalert2",
+   "version": "11.26.29",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:three",
+   "version": "0.188.0",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:tippy.js",
+   "version": "6.3.7",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:toastr",
+   "version": "2.1.4",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:typed.js",
+   "version": "3.0.0",
+   "demo": true,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:uuid",
+   "version": "14.0.3",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "npm:video.js",
+   "version": "10.10.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:wavesurfer.js",
+   "version": "8.1.6",
+   "demo": true,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "npm:winston",
+   "version": "3.19.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "npm:yargs",
+   "version": "18.2.1",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:attrs",
+   "version": "26.1.0",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "pypi:black",
+   "version": "26.12.0",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:dash",
+   "version": "4.5.2",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:datasette",
+   "version": "0.65.7",
+   "demo": true,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "pypi:fastapi",
+   "version": "0.168.4",
+   "demo": false,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:flask",
+   "version": "3.1.3",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "pypi:gradio",
+   "version": "6.34.0",
+   "demo": null,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "pypi:httpx",
+   "version": "0.29.0",
+   "demo": false,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "pypi:jupyterlab",
+   "version": "4.7.0",
+   "demo": true,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:loguru",
+   "version": "0.8.0",
+   "demo": false,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "pypi:numpy",
+   "version": "2.5.5",
+   "demo": false,
+   "image": false,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:pandas",
+   "version": "3.1.2",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "pypi:pydantic",
+   "version": "2.14.4",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "pypi:requests",
+   "version": "2.34.2",
+   "demo": false,
+   "image": false,
+   "split": "score"
+  },
+  {
+   "package": "pypi:rich",
+   "version": "15.0.0",
+   "demo": false,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "pypi:streamlit",
+   "version": "1.69.0",
+   "demo": true,
+   "image": true,
+   "split": "tune"
+  },
+  {
+   "package": "pypi:textual",
+   "version": "8.2.8",
+   "demo": null,
+   "image": true,
+   "split": "score"
+  },
+  {
+   "package": "pypi:wordcloud",
+   "version": "1.9.6",
+   "demo": null,
+   "image": true,
+   "split": "tune"
+  }
+ ]
+}
