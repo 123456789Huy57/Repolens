@@ -1,4 +1,5 @@
-streamlit
-requests
-openai
-python-dotenv
+# Đúng bộ phiên bản đã chạy qua test. Streamlit Cloud cài lại theo file này.
+streamlit==1.69.0
+openai==3.76.1
+requests==2.34.2
+python-dotenv==1.2.3
